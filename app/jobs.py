@@ -248,11 +248,6 @@ from sqlalchemy.orm import Session
 
 from app.database import SessionLocal
 from app import models
-from utils.audio_processor import process_input
-from core.transcriber import transcribe_all
-from core.summarizer import summarize, generate_title
-from core.extractor import extract_all
-from core.rag_engine import build_rag_chain
 
 
 def _cleanup_chunks(chunks: list):
@@ -335,7 +330,17 @@ def _cleanup_files(paths: list):
 #         db.close()
 
 
+
 def process_meeting_job(meeting_id: str):
+    # Lazy imports — these pull in torch/whisper/chromadb, which are heavy.
+    # Importing them here (not at module load) keeps app startup fast and
+    # light, so the web server can bind its port quickly on limited-RAM hosts.
+    from utils.audio_processor import process_input
+    from core.transcriber import transcribe_all
+    from core.summarizer import summarize, generate_title
+    from core.extractor import extract_all
+    from core.rag_engine import build_rag_chain
+
     db: Session = SessionLocal()
     meeting = None
     chunks = []

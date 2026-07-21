@@ -10,7 +10,6 @@ from app.database import get_db
 from app.deps import get_current_user
 from app import models, schemas
 from app.jobs import process_meeting_job
-from core.rag_engine import load_rag_chain, ask_question
 
 from fastapi.responses import StreamingResponse
 from app.pdf_export import generate_meeting_pdf
@@ -137,6 +136,9 @@ def chat_with_meeting(
     db: Session = Depends(get_db),
     current_user: models.User = Depends(get_current_user),
 ):
+    
+    from core.rag_engine import load_rag_chain, ask_question
+
     meeting = _get_owned_meeting(db, meeting_id, current_user)
 
     if meeting.status != models.MeetingStatus.done:

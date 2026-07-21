@@ -1,0 +1,38 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# Environment secrets
+.env
+
+# Runtime data / generated content
+downloads/
+uploads/
+vector_db/
+*.wav
+*.log
+
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+
+# Editor/OS noise
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local one-off debug/test scripts (not part of the actual app)
+test_*.py
+debug_*.py
+
+# Python virtual env alt names, just in case
+venv/
+env/
+
+# pytest cache (once we add tests)
+.pytest_cache/
+.coverage

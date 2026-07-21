@@ -1,0 +1,59 @@
+.confirm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 16, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+}
+
+.confirm-modal {
+  background: var(--surface, #131a2b);
+  border: 1px solid var(--line, #232c42);
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  max-width: 340px;
+  color: var(--ink, #e6e9f0);
+  font-family: 'Inter', sans-serif;
+}
+
+.confirm-modal h3 {
+  font-family: 'Fraunces', serif;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+.confirm-modal p {
+  color: var(--ink-soft, #8b93a7);
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.confirm-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.confirm-modal-cancel {
+  background: transparent;
+  border: 1px solid var(--line, #232c42);
+  color: var(--ink, #e6e9f0);
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.confirm-modal-delete {
+  background: var(--brick, #f87171);
+  border: none;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
